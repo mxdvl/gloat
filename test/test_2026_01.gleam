@@ -30,7 +30,7 @@ pub fn part_one_test() {
     input
     |> string.trim
     |> solve_2026_01.part_one
-  assert result == 186276
+  assert result == 186_276
 }
 
 pub fn part_two_test() {
@@ -38,5 +38,5 @@ pub fn part_two_test() {
     input
     |> string.trim
     |> solve_2026_01.part_two
-  assert result == 193050
+  assert result == 193_050
 }

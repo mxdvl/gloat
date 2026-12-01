@@ -1,51 +1,44 @@
-import gleam/order
-import gleam/pair
-import gleam/option
 import gleam/dict
 import gleam/int
 import gleam/list
+import gleam/option
+import gleam/pair
 import gleam/string
 
 pub fn part_one(input: String) -> Int {
   input
   |> parse
-  |> list.fold(dict.new(), fn(counts, id) {
-    dict.upsert(counts, id, fn(count) {
-      case count {
-        option.Some(i) -> i + 1
-        option.None -> 0
-      }
-    })
-  })
+  |> counts
   |> dict.to_list
-  |> list.sort(fn(left, right) {
-    int.compare(pair.second(right), pair.second(left))
-  })
+  |> list.sort(sort)
+  |> list.reverse
   |> list.take(3)
   |> echo
   |> list.map(pair.first)
-  |> list.fold(1, fn(product, id) { product * id })
+  |> int.product
 }
 
 pub fn part_two(input: String) -> Int {
   input
   |> parse
-  |> list.fold(dict.new(), fn(counts, id) {
-    dict.upsert(counts, id, fn(count) {
-      case count {
-        option.Some(i) -> i + 1
-        option.None -> 0
-      }
-    })
-  })
+  |> counts
   |> dict.to_list
-  |> list.sort(fn(left, right) {
-    int.compare(pair.second(left), pair.second(right))
-  })
+  |> list.sort(sort)
   |> list.take(3)
   |> echo
   |> list.map(pair.first)
-  |> list.fold(1, fn(product, id) { product * id })
+  |> int.product
+}
+
+fn counts(ids: List(Int)) -> dict.Dict(Int, Int) {
+  use counts, id <- list.fold(ids, dict.new())
+  use count <- dict.upsert(counts, id)
+  option.unwrap(count, 0) + 1
+}
+
+/// order pairs by their second member
+fn sort(left: #(Int, Int), right: #(Int, Int)) {
+  int.compare(pair.second(left), pair.second(right))
 }
 
 fn parse(input: String) -> List(Int) {
