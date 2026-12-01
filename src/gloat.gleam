@@ -17,14 +17,18 @@ import solve_2025_09
 import solve_2025_10
 import solve_2025_11
 import solve_2025_12
+import solve_2026_01
 
 pub fn main() -> Nil {
   case argv.load().arguments {
+    // 2024
     ["2024", "1"] ->
       display(#(2024, 1), solve_2024_01.part_one, solve_2024_01.part_two)
     ["2024", "2"] ->
       display(#(2024, 2), solve_2024_02.part_one, solve_2024_02.part_two)
     ["2024", day] -> io.print("No solution for 2024 day " <> day)
+
+    // 2025
     ["2025", "1"] ->
       display(#(2025, 1), solve_2025_01.part_one, solve_2025_01.part_two)
     ["2025", "2"] ->
@@ -50,6 +54,13 @@ pub fn main() -> Nil {
     ["2025", "12"] ->
       display(#(2025, 12), solve_2025_12.part_one, solve_2025_12.part_two)
     ["2025", _] -> io.print("No solutions for 2025")
+
+    // 2026
+    ["2026", "1"] ->
+      display(#(2026, 1), solve_2026_01.part_one, solve_2026_01.part_two)
+    ["2026", day] -> io.print("No solutions for 2025, day " <> day)
+
+    // Other years
     _ -> io.print("Please provide the following arguments: <year> <day>")
   }
 }
