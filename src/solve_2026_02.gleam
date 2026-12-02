@@ -1,34 +1,35 @@
 import gleam/int
 import gleam/list
 import gleam/order
-import gleam/pair
 import gleam/string
 
 pub fn part_one(input: String) -> Int {
   input
   |> parse
-  |> walk
-  |> pair.first
-}
-
-fn walk(positions: List(Colour)) {
-  use #(travelled, from), to <- list.fold(positions, #(0, Red))
-  let distance = distance(0, from, to)
-  #(travelled + distance, to)
+  |> travel(Red, 0)
 }
 
 pub fn part_two(input: String) -> Int {
-  input
-  |> parse
-  |> list.sort(fn(a, b) {
+  let by_distance = fn(a, b) {
     let distance = fn(to) { distance(0, Red, to) }
     int.compare(distance(a), distance(b)) |> order.negate
-  })
-  |> walk
-  |> pair.first
+  }
+
+  input
+  |> parse
+  |> list.sort(by_distance)
+  |> travel(Red, 0)
 }
 
-type Colour {
+fn travel(positions: List(Waypoint), position: Waypoint, travelled: Int) {
+  case positions {
+    [] -> travelled
+    [waypoint, ..rest] ->
+      travel(rest, waypoint, travelled + distance(0, position, waypoint))
+  }
+}
+
+type Waypoint {
   Red
   Orange
   Yellow
@@ -37,7 +38,7 @@ type Colour {
   Violet
 }
 
-fn distance(travelled: Int, from: Colour, to: Colour) -> Int {
+fn distance(travelled: Int, from: Waypoint, to: Waypoint) -> Int {
   let next = next(from)
   let travelled = travelled + 1
   case next {
@@ -46,7 +47,7 @@ fn distance(travelled: Int, from: Colour, to: Colour) -> Int {
   }
 }
 
-fn next(colour: Colour) {
+fn next(colour: Waypoint) {
   case colour {
     Red -> Orange
     Orange -> Yellow
@@ -57,19 +58,19 @@ fn next(colour: Colour) {
   }
 }
 
-fn parse(input: String) -> List(Colour) {
+fn parse(input: String) -> List(Waypoint) {
   let characters =
     input
     |> string.trim
     |> string.split("")
-  use character <- list.flat_map(characters)
+  use character <- list.filter_map(characters)
   case character {
-    "r" -> [Red]
-    "o" -> [Orange]
-    "y" -> [Yellow]
-    "g" -> [Green]
-    "b" -> [Blue]
-    "v" -> [Violet]
-    _ -> []
+    "r" -> Ok(Red)
+    "o" -> Ok(Orange)
+    "y" -> Ok(Yellow)
+    "g" -> Ok(Green)
+    "b" -> Ok(Blue)
+    "v" -> Ok(Violet)
+    _ -> Error(Nil)
   }
 }
