@@ -1,7 +1,8 @@
 import gleam/string
 import solve_2025_11
 
-const input = "
+const input =
+  "
 aaa: you hhh
 you: bbb ccc
 bbb: ddd eee
@@ -22,7 +23,8 @@ pub fn part_one_test() {
   assert result == 5
 }
 
-const second_input = "
+const second_input =
+  "
 svr: aaa bbb
 aaa: fft
 fft: ccc

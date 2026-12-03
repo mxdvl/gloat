@@ -1,7 +1,8 @@
 import gleam/string
 import solve_2025_01
 
-const input = "
+const input =
+  "
 L68
 L30
 R48

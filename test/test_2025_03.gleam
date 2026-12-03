@@ -1,7 +1,8 @@
 import gleam/string
 import solve_2025_03
 
-const input = "
+const input =
+  "
 987654321111111
 811111111111119
 234234234234278
