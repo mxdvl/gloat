@@ -17,7 +17,7 @@ jobs:
           gleam-version: "1.19.2"
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
       - run: gleam deps download
       - run: gleam test
       - run: gleam format --check src test
