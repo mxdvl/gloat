@@ -32,10 +32,49 @@ pub fn part_one(input: String) -> Int {
 }
 
 pub fn part_two(input: String) -> Int {
-  input
-  |> parse
+  let points =
+    input
+    |> parse
 
-  -1
+  points
+  |> set.to_list
+  |> list.combination_pairs
+  |> list.filter_map(fn(pair) {
+    let #(a, b) = pair
+    let #(a, b) = case a.x < b.x {
+      True -> #(a, b)
+      False -> #(b, a)
+    }
+
+    case a.x < b.x, a.y <= b.y {
+      True, True -> Ok(#(a, b))
+      _, _ -> Error(Nil)
+    }
+  })
+  |> squares(points)
+  |> set.size
+}
+
+type Square {
+  Square(a: Point, b: Point, c: Point, d: Point)
+}
+
+fn squares(pairs: List(#(Point, Point)), points: set.Set(Point)) {
+  use squares, #(a, b) <- list.fold(pairs, set.new())
+
+  let delta_x = b.x - a.x
+  let delta_y = b.y - a.y
+
+  // turning clockwise
+  let c = Point(x: b.x - delta_y, y: b.y + delta_x)
+  let d = Point(x: c.x - delta_x, y: c.y - delta_y)
+
+  let contains = fn(point: Point) { points |> set.contains(point) }
+
+  case contains(c), contains(d) {
+    True, True -> squares |> set.insert(Square(a, b, c, d))
+    _, _ -> squares
+  }
 }
 
 fn row(points: set.Set(Point), y: Int) {
