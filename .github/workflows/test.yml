@@ -12,6 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
-      - run: gleam deps download
-      - run: gleam test
-      - run: gleam format --check src test
+      - run: mise run check
