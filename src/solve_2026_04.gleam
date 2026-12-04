@@ -41,13 +41,14 @@ pub fn prints(
       let #(a, b) = pair
       case a, b {
         Unknown, Unknown -> pair
+        // we need to set unkown colour to specific one
         Unknown, colour -> #(colour, colour)
         _, _ -> pair
       }
     })
   let matches = {
     use _, #(instruction, code) <- list.fold_until(pairs, True)
-    case equals(instruction, code) {
+    case instruction == code || code == Unknown {
       True -> list.Continue(True)
       False -> list.Stop(False)
     }
@@ -58,23 +59,6 @@ pub fn prints(
     True, [] -> True
     True, rest -> prints(instructions, rest)
     False, _ -> False
-  }
-}
-
-fn equals(left: Instruction, right: Instruction) {
-  case left, right {
-    // unsure about this
-    Unknown, Unknown -> True
-    Unknown, _ -> False
-
-    _, Unknown -> True
-    Red, Red -> True
-    Orange, Orange -> True
-    Yellow, Yellow -> True
-    Green, Green -> True
-    Blue, Blue -> True
-    Violet, Violet -> True
-    _, _ -> False
   }
 }
 
