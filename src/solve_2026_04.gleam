@@ -16,13 +16,13 @@ pub fn part_one(input: String) -> Int {
 pub fn part_two(input: String) -> Int {
   input
   |> parse
-
-  -1
+  |> list.flatten
+  |> minimum_instructions(1)
 }
 
 fn minimum_instructions(barcode: List(Instruction), length: Int) {
   let instructions = barcode |> list.take(length)
-  echo #(instructions, barcode)
+  // echo #(instructions, barcode)
   case prints(instructions, barcode) {
     True -> length
     False -> minimum_instructions(barcode, length + 1)
@@ -53,7 +53,7 @@ pub fn prints(
     }
   }
   let instructions = pairs |> list.map(pair.first)
-  echo #(pairs, matches, rest)
+  // echo #(pairs, matches, rest)
   case matches, rest {
     True, [] -> True
     True, rest -> prints(instructions, rest)
