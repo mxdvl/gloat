@@ -1,16 +1,7 @@
-import solve_2026_04.{Orange, Unknown, Violet, Yellow}
+import solve_2026_04
 
 pub fn part_one_test() {
-  assert solve_2026_04.prints([Orange, Unknown, Unknown, Violet, Unknown], [
-    Orange,
-    Unknown,
-    Unknown,
-    Violet,
-    Unknown,
-    Unknown,
-    Unknown,
-    Yellow,
-  ])
+  assert solve_2026_04.part_one("rgbrgbrgbr") == 3
 
   assert solve_2026_04.part_one(
       "
@@ -21,7 +12,7 @@ o??v???y
 ??b?????
 ???",
     )
-    == 0
+    == 16
 }
 
 pub fn part_two_test() {

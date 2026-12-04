@@ -1,16 +1,15 @@
+import gleam/int
 import gleam/list
+import gleam/pair
 import gleam/string
 
 pub fn part_one(input: String) -> Int {
   input
   |> parse
-  |> list.fold(0, fn(count, line) {
-    // we can start taking a few characters
-    // and then check if the pattern repeats?
-
-    let instructions = line |> list.take(1)
-
-    count
+  |> list.fold(0, fn(count, barcode) {
+    barcode
+    |> minimum_instructions(1)
+    |> int.add(count)
   })
 }
 
@@ -19,6 +18,15 @@ pub fn part_two(input: String) -> Int {
   |> parse
 
   -1
+}
+
+fn minimum_instructions(barcode: List(Instruction), length: Int) {
+  let instructions = barcode |> list.take(length)
+  echo #(instructions, barcode)
+  case prints(instructions, barcode) {
+    True -> length
+    False -> minimum_instructions(barcode, length + 1)
+  }
 }
 
 /// checks if a set of instructions will print a barcode
@@ -38,16 +46,18 @@ pub fn prints(
       }
     })
   let matches = {
-    use prints, #(instruction, code) <- list.fold(pairs, True)
+    use _, #(instruction, code) <- list.fold_until(pairs, True)
     case equals(instruction, code) {
-      True -> prints
-      False -> False
+      True -> list.Continue(True)
+      False -> list.Stop(False)
     }
   }
+  let instructions = pairs |> list.map(pair.first)
   echo #(pairs, matches, rest)
-  case rest {
-    [] -> matches
-    rest -> prints(instructions, rest)
+  case matches, rest {
+    True, [] -> True
+    True, rest -> prints(instructions, rest)
+    False, _ -> False
   }
 }
 
