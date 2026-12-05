@@ -1,9 +1,7 @@
 name = "gloat"
 # version = "n/a"
 
-target = "javascript"
-[javascript]
-runtime = "bun"
+target = "erlang"
 
 [dependencies]
 gleam_stdlib = ">= 0.44.0 and < 1.0.0"
