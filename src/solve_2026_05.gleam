@@ -17,8 +17,18 @@ pub fn part_one(input: String) -> Int {
 pub fn part_two(input: String) -> Int {
   input
   |> parse
+  |> presses(set.new(), 0)
+  |> set.fold(0, int.add)
+}
 
-  -1
+fn presses(buttons: List(Button), displayed: set.Set(Int), display: Int) {
+  use displayed, button <- list.fold(buttons, displayed)
+  let result = display |> press(button)
+
+  case result > 9999 || displayed |> set.contains(result) {
+    True -> displayed
+    False -> presses(buttons, displayed |> set.insert(result), result)
+  }
 }
 
 // take all the 1, 2, and 3 press possibles from a list
