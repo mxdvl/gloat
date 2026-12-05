@@ -71,7 +71,7 @@ fn parse(input: String) -> List(Button) {
   |> string.split(" ")
   |> list.filter_map(fn(button) {
     let clean = button |> string.drop_start(1) |> string.drop_end(1)
-    case clean |> string.to_graphemes {
+    case clean |> string.split("") {
       ["/", number] -> number |> int.parse |> result.map(Divide)
       ["*", number] -> number |> int.parse |> result.map(Multiply)
       ["b", "k", "s", "p"] -> Ok(Backspace)
