@@ -22,6 +22,7 @@ import solve_2026_02
 import solve_2026_03
 import solve_2026_04
 import solve_2026_05
+import solve_2026_06
 
 pub fn main() -> Nil {
   case argv.load().arguments {
@@ -70,6 +71,8 @@ pub fn main() -> Nil {
       display(#(2026, 4), solve_2026_04.part_one, solve_2026_04.part_two)
     ["2026", "5"] ->
       display(#(2026, 5), solve_2026_05.part_one, solve_2026_05.part_two)
+    ["2026", "6"] ->
+      display(#(2026, 6), solve_2026_06.part_one, solve_2026_06.part_two)
     ["2026", day] -> io.print("No solutions for 2026, day " <> day)
 
     // Other years
