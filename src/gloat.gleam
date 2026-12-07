@@ -1,6 +1,7 @@
 import argv
 import gleam/int
 import gleam/io
+import gleam/list
 import gleam/string
 import simplifile
 import solve_2024_01
@@ -23,73 +24,76 @@ import solve_2026_03
 import solve_2026_04
 import solve_2026_05
 import solve_2026_06
+import solve_2026_07
 
 pub fn main() -> Nil {
-  case argv.load().arguments {
-    // 2024
-    ["2024", "1"] ->
-      display(#(2024, 1), solve_2024_01.part_one, solve_2024_01.part_two)
-    ["2024", "2"] ->
-      display(#(2024, 2), solve_2024_02.part_one, solve_2024_02.part_two)
-    ["2024", day] -> io.print("No solution for 2024 day " <> day)
-
-    // 2025
-    ["2025", "1"] ->
-      display(#(2025, 1), solve_2025_01.part_one, solve_2025_01.part_two)
-    ["2025", "2"] ->
-      display(#(2025, 2), solve_2025_02.part_one, solve_2025_02.part_two)
-    ["2025", "3"] ->
-      display(#(2025, 3), solve_2025_03.part_one, solve_2025_03.part_two)
-    ["2025", "4"] ->
-      display(#(2025, 4), solve_2025_04.part_one, solve_2025_04.part_two)
-    ["2025", "5"] ->
-      display(#(2025, 5), solve_2025_05.part_one, solve_2025_05.part_two)
-    ["2025", "6"] ->
-      display(#(2025, 6), solve_2025_06.part_one, solve_2025_06.part_two)
-    ["2025", "7"] ->
-      display(#(2025, 7), solve_2025_07.part_one, solve_2025_07.part_two)
-    ["2025", "8"] ->
-      display(#(2025, 8), solve_2025_08.part_one, solve_2025_08.part_two)
-    ["2025", "9"] ->
-      display(#(2025, 9), solve_2025_09.part_one, solve_2025_09.part_two)
-    ["2025", "10"] ->
-      display(#(2025, 10), solve_2025_10.part_one, solve_2025_10.part_two)
-    ["2025", "11"] ->
-      display(#(2025, 11), solve_2025_11.part_one, solve_2025_11.part_two)
-    ["2025", "12"] ->
-      display(#(2025, 12), solve_2025_12.part_one, solve_2025_12.part_two)
-    ["2025", _] -> io.print("No solutions for 2025")
-
-    // 2026
-    ["2026", "1"] ->
-      display(#(2026, 1), solve_2026_01.part_one, solve_2026_01.part_two)
-    ["2026", "2"] ->
-      display(#(2026, 2), solve_2026_02.part_one, solve_2026_02.part_two)
-    ["2026", "3"] ->
-      display(#(2026, 3), solve_2026_03.part_one, solve_2026_03.part_two)
-    ["2026", "4"] ->
-      display(#(2026, 4), solve_2026_04.part_one, solve_2026_04.part_two)
-    ["2026", "5"] ->
-      display(#(2026, 5), solve_2026_05.part_one, solve_2026_05.part_two)
-    ["2026", "6"] ->
-      display(#(2026, 6), solve_2026_06.part_one, solve_2026_06.part_two)
-    ["2026", day] -> io.print("No solutions for 2026, day " <> day)
-
-    // Other years
+  case argv.load().arguments |> list.try_map(int.parse) {
+    Ok([year, day]) ->
+      case solution(year, day) {
+        Ok(solution) -> run(year, day, solution)
+        Error(Nil) ->
+          io.print(
+            "No solution for "
+            <> int.to_string(year)
+            <> " day "
+            <> int.to_string(day),
+          )
+      }
     _ -> io.print("Please provide the following arguments: <year> <day>")
   }
 }
 
-fn display(
-  pair: #(Int, Int),
-  one: fn(String) -> Int,
-  two: fn(String) -> Int,
-) -> Nil {
-  let #(year, day) = pair
+/// Both parts of a puzzle, with their answers rendered as text.
+type Solution {
+  Solution(one: fn(String) -> String, two: fn(String) -> String)
+}
+
+/// For puzzles that answer with a number.
+fn ints(one: fn(String) -> Int, two: fn(String) -> Int) -> Solution {
+  Solution(fn(input) { one(input) |> int.to_string }, fn(input) {
+    two(input) |> int.to_string
+  })
+}
+
+/// For puzzles that answer with text.
+fn strings(one: fn(String) -> String, two: fn(String) -> String) -> Solution {
+  Solution(one, two)
+}
+
+/// Every puzzle solved so far: add a line here for each new day.
+fn solution(year: Int, day: Int) -> Result(Solution, Nil) {
+  case #(year, day) {
+    #(2024, 1) -> Ok(ints(solve_2024_01.part_one, solve_2024_01.part_two))
+    #(2024, 2) -> Ok(ints(solve_2024_02.part_one, solve_2024_02.part_two))
+    #(2025, 1) -> Ok(ints(solve_2025_01.part_one, solve_2025_01.part_two))
+    #(2025, 2) -> Ok(ints(solve_2025_02.part_one, solve_2025_02.part_two))
+    #(2025, 3) -> Ok(ints(solve_2025_03.part_one, solve_2025_03.part_two))
+    #(2025, 4) -> Ok(ints(solve_2025_04.part_one, solve_2025_04.part_two))
+    #(2025, 5) -> Ok(ints(solve_2025_05.part_one, solve_2025_05.part_two))
+    #(2025, 6) -> Ok(ints(solve_2025_06.part_one, solve_2025_06.part_two))
+    #(2025, 7) -> Ok(ints(solve_2025_07.part_one, solve_2025_07.part_two))
+    #(2025, 8) -> Ok(ints(solve_2025_08.part_one, solve_2025_08.part_two))
+    #(2025, 9) -> Ok(ints(solve_2025_09.part_one, solve_2025_09.part_two))
+    #(2025, 10) -> Ok(ints(solve_2025_10.part_one, solve_2025_10.part_two))
+    #(2025, 11) -> Ok(ints(solve_2025_11.part_one, solve_2025_11.part_two))
+    #(2025, 12) -> Ok(ints(solve_2025_12.part_one, solve_2025_12.part_two))
+    #(2026, 1) -> Ok(ints(solve_2026_01.part_one, solve_2026_01.part_two))
+    #(2026, 2) -> Ok(ints(solve_2026_02.part_one, solve_2026_02.part_two))
+    #(2026, 3) -> Ok(ints(solve_2026_03.part_one, solve_2026_03.part_two))
+    #(2026, 4) -> Ok(ints(solve_2026_04.part_one, solve_2026_04.part_two))
+    #(2026, 5) -> Ok(ints(solve_2026_05.part_one, solve_2026_05.part_two))
+    #(2026, 6) -> Ok(ints(solve_2026_06.part_one, solve_2026_06.part_two))
+    // puzzles whose answers are text rather than numbers
+    #(2026, 7) -> Ok(strings(solve_2026_07.part_one, solve_2026_07.part_two))
+    _ -> Error(Nil)
+  }
+}
+
+fn run(year: Int, day: Int, solution: Solution) -> Nil {
   case
     simplifile.read(
       "src/solve_"
-      <> year |> int.to_string
+      <> int.to_string(year)
       <> "_"
       <> day |> int.to_string |> string.pad_start(2, "0")
       <> ".txt",
@@ -98,13 +102,13 @@ fn display(
     Ok(content) -> {
       io.println(
         "\nResults for "
-        <> year |> int.to_string
+        <> int.to_string(year)
         <> ", day "
-        <> day |> int.to_string
+        <> int.to_string(day)
         <> ":",
       )
-      io.println("- part one " <> one(content) |> int.to_string)
-      io.println("- part two " <> two(content) |> int.to_string)
+      io.println("- part one " <> solution.one(content))
+      io.println("- part two " <> solution.two(content))
     }
     Error(_) -> io.print("Failed to read input file")
   }
