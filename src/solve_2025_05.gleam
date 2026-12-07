@@ -3,43 +3,49 @@ import gleam/list
 import gleam/result
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
-  let #(ranges, ingredients) = parse(input)
-  use ingredient <- list.count(ingredients)
-  use range <- list.any(ranges)
-  range.from <= ingredient && ingredient <= range.to
+pub fn part_one(input: String) -> String {
+  let answer = {
+    let #(ranges, ingredients) = parse(input)
+    use ingredient <- list.count(ingredients)
+    use range <- list.any(ranges)
+    range.from <= ingredient && ingredient <= range.to
+  }
+  int.to_string(answer)
 }
 
-pub fn part_two(input: String) -> Int {
-  let #(ranges, _) = parse(input)
+pub fn part_two(input: String) -> String {
+  let answer = {
+    let #(ranges, _) = parse(input)
 
-  let compare = fn(left: Range, right: Range) {
-    int.compare(left.from, right.from)
+    let compare = fn(left: Range, right: Range) {
+      int.compare(left.from, right.from)
+    }
+
+    let sorted = ranges |> list.sort(compare)
+
+    let merged = {
+      use accumulator: List(Range), range <- list.fold(sorted, [])
+      let #(overlapping, excluded) =
+        accumulator
+        |> list.partition(overlaps(range, _))
+      let from =
+        overlapping
+        |> list.map(fn(range) { range.from })
+        |> list.fold(range.from, int.min)
+      let to =
+        overlapping
+        |> list.map(fn(range) { range.to })
+        |> list.fold(range.to, int.max)
+
+      list.append(excluded, [Range(from:, to:)])
+    }
+
+    use accumulator, range <- list.fold(merged, 0)
+    let size = range.to - range.from + 1
+    // echo #(range, size)
+    accumulator + size
   }
-
-  let sorted = ranges |> list.sort(compare)
-
-  let merged = {
-    use accumulator: List(Range), range <- list.fold(sorted, [])
-    let #(overlapping, excluded) =
-      accumulator
-      |> list.partition(overlaps(range, _))
-    let from =
-      overlapping
-      |> list.map(fn(range) { range.from })
-      |> list.fold(range.from, int.min)
-    let to =
-      overlapping
-      |> list.map(fn(range) { range.to })
-      |> list.fold(range.to, int.max)
-
-    list.append(excluded, [Range(from:, to:)])
-  }
-
-  use accumulator, range <- list.fold(merged, 0)
-  let size = range.to - range.from + 1
-  // echo #(range, size)
-  accumulator + size
+  int.to_string(answer)
 }
 
 type Range {

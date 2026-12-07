@@ -1,3 +1,4 @@
+import gleam/int
 import solve_2026_06
 
 const input =
@@ -12,9 +13,9 @@ const input =
 "
 
 pub fn part_one_test() {
-  assert solve_2026_06.part_one(input) == 6
+  assert solve_2026_06.part_one(input) == { 6 |> int.to_string }
 }
 
 pub fn part_two_test() {
-  assert solve_2026_06.part_two(input) == -1
+  assert solve_2026_06.part_two(input) == { -1 |> int.to_string }
 }

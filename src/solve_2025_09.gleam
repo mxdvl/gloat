@@ -26,7 +26,7 @@ fn compare(left: Rectangle, right: Rectangle) {
   )
 }
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   input
   |> parse
   |> list.combination_pairs
@@ -44,6 +44,7 @@ pub fn part_one(input: String) -> Int {
   |> list.map(fn(rectangle) { rectangle.area })
   |> list.first
   |> result.unwrap(-1)
+  |> int.to_string
 }
 
 type Edge {
@@ -51,7 +52,7 @@ type Edge {
   Vertical(x: Int, north: Int, south: Int)
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   let red_tiles =
     input
     |> parse
@@ -88,6 +89,7 @@ pub fn part_two(input: String) -> Int {
   |> list.find(does_not_intersect(_, edges))
   |> result.map(fn(rectangle) { rectangle.area })
   |> result.unwrap(-1)
+  |> int.to_string
 }
 
 fn does_not_intersect(rectangle: Rectangle, edges: List(Edge)) {

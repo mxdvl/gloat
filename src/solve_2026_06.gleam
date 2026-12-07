@@ -6,17 +6,19 @@ import gleam/result
 import gleam/set.{type Set}
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   input
   |> parse
   |> peel
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   input
   |> parse
 
   -1
+  |> int.to_string
 }
 
 fn peel(graph: Dict(Int, Set(Int))) {

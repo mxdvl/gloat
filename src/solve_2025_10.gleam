@@ -3,10 +3,13 @@ import gleam/list
 import gleam/result
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
-  use accumulator, indicator <- list.fold(parse(input), 0)
-  echo indicator
-  accumulator + press(indicator, 1)
+pub fn part_one(input: String) -> String {
+  let answer = {
+    use accumulator, indicator <- list.fold(parse(input), 0)
+    echo indicator
+    accumulator + press(indicator, 1)
+  }
+  int.to_string(answer)
 }
 
 fn press(indicator: Indicator, presses: Int) {
@@ -31,8 +34,8 @@ fn press(indicator: Indicator, presses: Int) {
   }
 }
 
-pub fn part_two(_input: String) -> Int {
-  -1
+pub fn part_two(_input: String) -> String {
+  "-1"
 }
 
 type Indicator {

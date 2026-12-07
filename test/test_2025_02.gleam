@@ -1,3 +1,4 @@
+import gleam/int
 import gleam/string
 import solve_2025_02
 
@@ -11,7 +12,7 @@ pub fn part_one_test() {
     input
     |> string.trim
     |> solve_2025_02.part_one
-  assert result == 1_227_775_554
+  assert result == { 1_227_775_554 |> int.to_string }
 }
 
 pub fn part_two_test() {
@@ -19,5 +20,5 @@ pub fn part_two_test() {
     input
     |> string.trim
     |> solve_2025_02.part_two
-  assert result == 4_174_379_265
+  assert result == { 4_174_379_265 |> int.to_string }
 }

@@ -3,13 +3,14 @@ import gleam/list
 import gleam/order
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   input
   |> parse
   |> travel(Red, 0)
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   let by_distance = fn(a, b) {
     let distance = fn(to) { distance(0, Red, to) }
     int.compare(distance(a), distance(b)) |> order.negate
@@ -19,6 +20,7 @@ pub fn part_two(input: String) -> Int {
   |> parse
   |> list.sort(by_distance)
   |> travel(Red, 0)
+  |> int.to_string
 }
 
 fn travel(positions: List(Waypoint), position: Waypoint, travelled: Int) {

@@ -1,14 +1,16 @@
 import gleam/dict.{type Dict}
+import gleam/int
 import gleam/list
 import gleam/result
 import gleam/set.{type Set}
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   let graph = parse(input)
 
   let start = graph |> dict.get("you") |> result.unwrap(set.new())
   count_paths(graph, start, "out")
+  |> int.to_string
 }
 
 fn count_paths(
@@ -29,11 +31,12 @@ fn count_paths(
   }
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   let graph = parse(input)
 
   let start = graph |> dict.get("svr") |> result.unwrap(set.new())
   count_paths_along(graph, start, "out", set.from_list(["svr"]))
+  |> int.to_string
 }
 
 fn count_paths_along(

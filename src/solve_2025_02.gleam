@@ -11,7 +11,7 @@ fn inside(range: Range, id: Int) {
   range.start <= id && id <= range.end
 }
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   let ranges = parse(input)
 
   list.range(1, 9)
@@ -26,9 +26,10 @@ pub fn part_one(input: String) -> Int {
   |> set.filter(fn(id) { ranges |> list.any(inside(_, id)) })
   |> set.to_list
   |> int.sum
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   let ranges = parse(input)
   // let max =
   //   parse(input) |> list.map(fn(range) { range.end }) |> list.fold(0, int.max)
@@ -40,6 +41,7 @@ pub fn part_two(input: String) -> Int {
   |> set.filter(fn(id) { ranges |> list.any(inside(_, id)) })
   |> set.to_list
   |> int.sum
+  |> int.to_string
 }
 
 fn invalids(length: Int) {

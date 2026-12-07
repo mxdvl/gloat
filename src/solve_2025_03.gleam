@@ -3,31 +3,37 @@ import gleam/list
 import gleam/result
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
-  use accumulator, digits <- list.fold(parse(input), 0)
-  let length = list.length(digits)
-  let #(tens, ones) = {
-    use #(left, right), digit, index <- list.index_fold(digits, #(0, 0))
-    // echo #(left, right, " – ", digit, index, length)
-    case digit {
-      digit if digit > left && index + 1 < length -> #(digit, -1)
-      digit if digit > right -> #(left, digit)
-      _ -> #(left, right)
+pub fn part_one(input: String) -> String {
+  let answer = {
+    use accumulator, digits <- list.fold(parse(input), 0)
+    let length = list.length(digits)
+    let #(tens, ones) = {
+      use #(left, right), digit, index <- list.index_fold(digits, #(0, 0))
+      // echo #(left, right, " – ", digit, index, length)
+      case digit {
+        digit if digit > left && index + 1 < length -> #(digit, -1)
+        digit if digit > right -> #(left, digit)
+        _ -> #(left, right)
+      }
     }
+    // echo digits
+    // echo #(tens, ones, tens * 10 + ones)
+    accumulator + tens * 10 + ones
   }
-  // echo digits
-  // echo #(tens, ones, tens * 10 + ones)
-  accumulator + tens * 10 + ones
+  int.to_string(answer)
 }
 
-pub fn part_two(input: String) -> Int {
-  use accumulator, digits <- list.fold(parse(input), 0)
+pub fn part_two(input: String) -> String {
+  let answer = {
+    use accumulator, digits <- list.fold(parse(input), 0)
 
-  let padding = list.length(digits) - 12
+    let padding = list.length(digits) - 12
 
-  light_up([], digits |> list.take(padding), digits |> list.drop(padding))
-  |> list.fold(0, fn(accumulator, joltage) { accumulator * 10 + joltage })
-  |> int.add(accumulator)
+    light_up([], digits |> list.take(padding), digits |> list.drop(padding))
+    |> list.fold(0, fn(accumulator, joltage) { accumulator * 10 + joltage })
+    |> int.add(accumulator)
+  }
+  int.to_string(answer)
 }
 
 /// recursively move items from rightmost to leftmost lists

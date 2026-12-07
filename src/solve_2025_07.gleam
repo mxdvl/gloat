@@ -7,7 +7,7 @@ import gleam/result
 import gleam/set.{type Set}
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   let #(beams, splitters) =
     input |> parse |> list.partition(fn(p) { p.1 == Beam })
 
@@ -15,6 +15,7 @@ pub fn part_one(input: String) -> Int {
   let splitters = splitters |> list.map(pair.first)
 
   propagate(beams, splitters, 0)
+  |> int.to_string
 }
 
 fn propagate(beams: List(Point), splitters: List(Point), splits: Int) -> Int {
@@ -49,7 +50,7 @@ fn propagate(beams: List(Point), splitters: List(Point), splits: Int) -> Int {
   }
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   let #(beams, splitters) =
     input
     |> parse
@@ -86,6 +87,7 @@ pub fn part_two(input: String) -> Int {
   |> result.unwrap(dict.new())
   |> dict.values
   |> list.fold(0, int.add)
+  |> int.to_string
 }
 
 fn quantum_propagate(
