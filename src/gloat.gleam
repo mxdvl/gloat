@@ -23,6 +23,7 @@ import solve_2026_03
 import solve_2026_04
 import solve_2026_05
 import solve_2026_06
+import solve_2026_07
 
 pub fn main() -> Nil {
   case argv.load().arguments {
@@ -73,6 +74,8 @@ pub fn main() -> Nil {
       display(#(2026, 5), solve_2026_05.part_one, solve_2026_05.part_two)
     ["2026", "6"] ->
       display(#(2026, 6), solve_2026_06.part_one, solve_2026_06.part_two)
+    ["2026", "7"] ->
+      display(#(2026, 7), solve_2026_07.part_one, solve_2026_07.part_two)
     ["2026", day] -> io.print("No solutions for 2026, day " <> day)
 
     // Other years
@@ -82,8 +85,8 @@ pub fn main() -> Nil {
 
 fn display(
   pair: #(Int, Int),
-  one: fn(String) -> Int,
-  two: fn(String) -> Int,
+  one: fn(String) -> String,
+  two: fn(String) -> String,
 ) -> Nil {
   let #(year, day) = pair
   case
@@ -103,8 +106,8 @@ fn display(
         <> day |> int.to_string
         <> ":",
       )
-      io.println("- part one " <> one(content) |> int.to_string)
-      io.println("- part two " <> two(content) |> int.to_string)
+      io.println("- part one " <> one(content))
+      io.println("- part two " <> two(content))
     }
     Error(_) -> io.print("Failed to read input file")
   }
