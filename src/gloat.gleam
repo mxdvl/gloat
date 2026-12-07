@@ -48,16 +48,12 @@ type Solution {
   Solution(one: fn(String) -> String, two: fn(String) -> String)
 }
 
-/// For puzzles that answer with a number.
+/// Wraps puzzles that answer with a number; puzzles that answer with text
+/// can use `Solution` directly.
 fn ints(one: fn(String) -> Int, two: fn(String) -> Int) -> Solution {
   Solution(fn(input) { one(input) |> int.to_string }, fn(input) {
     two(input) |> int.to_string
   })
-}
-
-/// For puzzles that answer with text.
-fn strings(one: fn(String) -> String, two: fn(String) -> String) -> Solution {
-  Solution(one, two)
 }
 
 /// Every puzzle solved so far: add a line here for each new day.
@@ -83,8 +79,7 @@ fn solution(year: Int, day: Int) -> Result(Solution, Nil) {
     #(2026, 4) -> Ok(ints(solve_2026_04.part_one, solve_2026_04.part_two))
     #(2026, 5) -> Ok(ints(solve_2026_05.part_one, solve_2026_05.part_two))
     #(2026, 6) -> Ok(ints(solve_2026_06.part_one, solve_2026_06.part_two))
-    // puzzles whose answers are text rather than numbers
-    #(2026, 7) -> Ok(strings(solve_2026_07.part_one, solve_2026_07.part_two))
+    #(2026, 7) -> Ok(Solution(solve_2026_07.part_one, solve_2026_07.part_two))
     _ -> Error(Nil)
   }
 }
