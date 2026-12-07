@@ -48,7 +48,7 @@ fn solve_one(input: String) -> Int {
 }
 
 pub fn part_two(_: String) -> String {
-  "24"
+  24 |> int.to_string
 }
 
 type Farm {

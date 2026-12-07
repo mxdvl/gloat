@@ -36,7 +36,7 @@ fn press(indicator: Indicator, presses: Int) {
 }
 
 pub fn part_two(_input: String) -> String {
-  "-1"
+  -1 |> int.to_string
 }
 
 type Indicator {
