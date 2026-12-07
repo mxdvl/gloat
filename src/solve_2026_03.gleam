@@ -1,10 +1,15 @@
+import gleam/int
 import gleam/list
 import gleam/pair
 import gleam/result
 import gleam/set
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
+  solve_one(input) |> int.to_string
+}
+
+fn solve_one(input: String) -> Int {
   let points =
     input
     |> parse
@@ -36,7 +41,11 @@ pub fn part_one(input: String) -> Int {
   }
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
+  solve_two(input) |> int.to_string
+}
+
+fn solve_two(input: String) -> Int {
   let points =
     input
     |> parse

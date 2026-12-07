@@ -4,7 +4,11 @@ import gleam/list
 import gleam/order
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
+  solve_one(input) |> int.to_string
+}
+
+fn solve_one(input: String) -> Int {
   let farm = parse(input)
 
   use #(width, height, #(zero, one, two, three, four, five)) <- list.count(
@@ -43,8 +47,8 @@ pub fn part_one(input: String) -> Int {
   panic as "This is not a solved mathematical problem…"
 }
 
-pub fn part_two(_: String) -> Int {
-  24
+pub fn part_two(_: String) -> String {
+  24 |> int.to_string
 }
 
 type Farm {

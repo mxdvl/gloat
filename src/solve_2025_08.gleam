@@ -38,7 +38,7 @@ fn intersects(set: set.Set(Box), a: Box, b: Box) {
   set.contains(set, a) || set.contains(set, b)
 }
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   let length = case string.length(input) < 300 {
     True -> 10
     False -> 1000
@@ -68,9 +68,10 @@ pub fn part_one(input: String) -> Int {
   |> list.reverse
   |> list.take(3)
   |> int.product
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   let points =
     input
     |> parse
@@ -97,6 +98,7 @@ pub fn part_two(input: String) -> Int {
     }
   })
   |> pair.second
+  |> int.to_string
 }
 
 fn parse(input: String) -> List(Box) {

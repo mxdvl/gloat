@@ -7,7 +7,11 @@ type Problem {
   Problem(operation: fn(Int, Int) -> Int, numbers: List(Int))
 }
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
+  solve_one(input) |> int.to_string
+}
+
+fn solve_one(input: String) -> Int {
   let parse = fn(input: String) -> List(Problem) {
     let assert Ok(re) = regexp.from_string(" +")
 
@@ -48,7 +52,11 @@ pub fn part_one(input: String) -> Int {
   }
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
+  solve_two(input) |> int.to_string
+}
+
+fn solve_two(input: String) -> Int {
   // let assert Ok(re) = regexp.from_string("[  ]+")
 
   let parse = fn(input: String) -> List(Problem) {

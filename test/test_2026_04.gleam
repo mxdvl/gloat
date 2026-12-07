@@ -1,7 +1,8 @@
+import gleam/int
 import solve_2026_04
 
 pub fn part_one_test() {
-  assert solve_2026_04.part_one("rgbrgbrgbr") == 3
+  assert solve_2026_04.part_one("rgbrgbrgbr") == int.to_string(3)
 
   assert solve_2026_04.part_one(
       "
@@ -12,7 +13,7 @@ o??v???y
 ??b?????
 ???",
     )
-    == 16
+    == int.to_string(16)
 }
 
 pub fn part_two_test() {
@@ -34,5 +35,5 @@ b?g??
 ?r??v?r
 ",
     )
-    == 16
+    == int.to_string(16)
 }

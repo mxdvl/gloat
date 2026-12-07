@@ -3,7 +3,11 @@ import gleam/list
 import gleam/result
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
+  solve_one(input) |> int.to_string
+}
+
+fn solve_one(input: String) -> Int {
   use accumulator, digits <- list.fold(parse(input), 0)
   let length = list.length(digits)
   let #(tens, ones) = {
@@ -20,7 +24,11 @@ pub fn part_one(input: String) -> Int {
   accumulator + tens * 10 + ones
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
+  solve_two(input) |> int.to_string
+}
+
+fn solve_two(input: String) -> Int {
   use accumulator, digits <- list.fold(parse(input), 0)
 
   let padding = list.length(digits) - 12

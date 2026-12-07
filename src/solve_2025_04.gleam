@@ -1,3 +1,4 @@
+import gleam/int
 import gleam/list
 import gleam/set
 import gleam/string
@@ -17,7 +18,11 @@ const adjacencies = [
   Point(1, 1),
 ]
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
+  solve_one(input) |> int.to_string
+}
+
+fn solve_one(input: String) -> Int {
   let set = parse(input)
   use accumulator, point <- set.fold(set, 0)
   case movable(set, point) {
@@ -26,10 +31,12 @@ pub fn part_one(input: String) -> Int {
   }
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   let initial = parse(input)
   let final = forklift(initial)
-  set.difference(initial, final) |> set.size
+  set.difference(initial, final)
+  |> set.size
+  |> int.to_string
 }
 
 /// keep removing rolls until they are all too dense

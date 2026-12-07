@@ -5,7 +5,7 @@ import gleam/option
 import gleam/pair
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   input
   |> parse
   |> counts
@@ -16,9 +16,10 @@ pub fn part_one(input: String) -> Int {
   |> echo
   |> list.map(pair.first)
   |> int.product
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   input
   |> parse
   |> counts
@@ -28,6 +29,7 @@ pub fn part_two(input: String) -> Int {
   |> echo
   |> list.map(pair.first)
   |> int.product
+  |> int.to_string
 }
 
 fn counts(ids: List(Int)) -> dict.Dict(Int, Int) {

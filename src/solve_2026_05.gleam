@@ -4,7 +4,7 @@ import gleam/result
 import gleam/set
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   input
   |> parse
   |> combinations
@@ -12,13 +12,15 @@ pub fn part_one(input: String) -> Int {
     seen |> set.insert(buttons |> list.fold(0, press))
   })
   |> set.fold(0, int.add)
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   input
   |> parse
   |> presses(set.new(), 0)
   |> set.fold(0, int.add)
+  |> int.to_string
 }
 
 fn presses(buttons: List(Button), displayed: set.Set(Int), display: Int) {

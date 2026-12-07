@@ -3,7 +3,7 @@ import gleam/list
 import gleam/pair
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   input
   |> parse
   |> list.fold(0, fn(count, barcode) {
@@ -11,13 +11,15 @@ pub fn part_one(input: String) -> Int {
     |> minimum_instructions(1)
     |> int.add(count)
   })
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   input
   |> parse
   |> list.flatten
   |> minimum_instructions(1)
+  |> int.to_string
 }
 
 fn minimum_instructions(barcode: List(Instruction), length: Int) {

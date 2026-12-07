@@ -4,13 +4,18 @@ import gleam/order
 import gleam/string
 import gleam/yielder
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   input
   |> parse
   |> list.count(safe_report)
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
+  solve_two(input) |> int.to_string
+}
+
+fn solve_two(input: String) -> Int {
   use report <- list.count(parse(input))
   yielder.unfold(list.length(report), fn(index) {
     case index {

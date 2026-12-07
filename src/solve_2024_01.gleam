@@ -3,7 +3,7 @@ import gleam/list
 import gleam/result
 import gleam/string
 
-pub fn part_one(input: String) -> Int {
+pub fn part_one(input: String) -> String {
   let #(left, right) =
     input
     |> string.trim()
@@ -28,9 +28,10 @@ pub fn part_one(input: String) -> Int {
     let #(l, r) = pair
     accumulator + int.absolute_value(l - r)
   })
+  |> int.to_string
 }
 
-pub fn part_two(input: String) -> Int {
+pub fn part_two(input: String) -> String {
   let #(left, right) =
     input
     |> string.trim()
@@ -56,4 +57,5 @@ pub fn part_two(input: String) -> Int {
     |> int.multiply(int)
     |> int.add(accumulator)
   })
+  |> int.to_string
 }
