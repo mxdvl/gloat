@@ -22,7 +22,7 @@ pub fn part_one_test() {
     input
     |> string.trim
     |> solve_2025_05.part_one
-  assert result == { 3 |> int.to_string }
+  assert result == int.to_string(3)
 }
 
 pub fn part_two_test() {
@@ -30,5 +30,5 @@ pub fn part_two_test() {
     input
     |> string.trim
     |> solve_2025_05.part_two
-  assert result == { 14 |> int.to_string }
+  assert result == int.to_string(14)
 }

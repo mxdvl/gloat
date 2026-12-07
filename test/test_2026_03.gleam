@@ -34,7 +34,7 @@ pub fn part_one_test() {
     |> list.map(solve_2026_03.part_one)
     |> set.from_list
 
-  assert ones == set.from_list([1 |> int.to_string])
+  assert ones == set.from_list([int.to_string(1)])
 }
 
 pub fn part_two_test() {
@@ -70,5 +70,5 @@ pub fn part_two_test() {
     |> list.map(solve_2026_03.part_two)
     |> set.from_list
 
-  assert ones == set.from_list([1 |> int.to_string])
+  assert ones == set.from_list([int.to_string(1)])
 }

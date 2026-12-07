@@ -13,9 +13,9 @@ const input =
 "
 
 pub fn part_one_test() {
-  assert solve_2026_06.part_one(input) == { 6 |> int.to_string }
+  assert solve_2026_06.part_one(input) == int.to_string(6)
 }
 
 pub fn part_two_test() {
-  assert solve_2026_06.part_two(input) == { -1 |> int.to_string }
+  assert solve_2026_06.part_two(input) == int.to_string(-1)
 }

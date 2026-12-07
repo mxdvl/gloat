@@ -21,7 +21,7 @@ pub fn part_one_test() {
     input
     |> string.trim
     |> solve_2025_04.part_one
-  assert result == { 13 |> int.to_string }
+  assert result == int.to_string(13)
 }
 
 pub fn part_two_test() {
@@ -29,5 +29,5 @@ pub fn part_two_test() {
     input
     |> string.trim
     |> solve_2025_04.part_two
-  assert result == { 43 |> int.to_string }
+  assert result == int.to_string(43)
 }

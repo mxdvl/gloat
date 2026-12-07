@@ -21,7 +21,7 @@ pub fn part_one_test() {
     input
     |> string.trim
     |> solve_2025_11.part_one
-  assert result == { 5 |> int.to_string }
+  assert result == int.to_string(5)
 }
 
 const second_input =
@@ -46,5 +46,5 @@ pub fn part_two_test() {
     second_input
     |> string.trim
     |> solve_2025_11.part_two
-  assert result == { 2 |> int.to_string }
+  assert result == int.to_string(2)
 }
