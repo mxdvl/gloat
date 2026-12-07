@@ -5,45 +5,46 @@ import gleam/order
 import gleam/string
 
 pub fn part_one(input: String) -> String {
+  solve_one(input) |> int.to_string
+}
+
+fn solve_one(input: String) -> Int {
   let farm = parse(input)
 
-  let fitting = {
-    use #(width, height, #(zero, one, two, three, four, five)) <- list.count(
-      farm.regions,
-    )
+  use #(width, height, #(zero, one, two, three, four, five)) <- list.count(
+    farm.regions,
+  )
 
-    let area = width * height
+  let area = width * height
 
-    let unpacked =
-      [
-        zero,
-        one,
-        two,
-        three,
-        four,
-        five,
-      ]
-      |> list.map(int.multiply(_, 9))
-      |> int.sum
+  let unpacked =
+    [
+      zero,
+      one,
+      two,
+      three,
+      four,
+      five,
+    ]
+    |> list.map(int.multiply(_, 9))
+    |> int.sum
 
-    use <- bool.guard(area >= unpacked, True)
+  use <- bool.guard(area >= unpacked, True)
 
-    let packed =
-      [
-        farm.presents.0 * zero,
-        farm.presents.1 * one,
-        farm.presents.2 * two,
-        farm.presents.3 * three,
-        farm.presents.4 * four,
-        farm.presents.5 * five,
-      ]
-      |> int.sum
+  let packed =
+    [
+      farm.presents.0 * zero,
+      farm.presents.1 * one,
+      farm.presents.2 * two,
+      farm.presents.3 * three,
+      farm.presents.4 * four,
+      farm.presents.5 * five,
+    ]
+    |> int.sum
 
-    use <- bool.guard(area < packed, False)
+  use <- bool.guard(area < packed, False)
 
-    panic as "This is not a solved mathematical problem…"
-  }
-  int.to_string(fitting)
+  panic as "This is not a solved mathematical problem…"
 }
 
 pub fn part_two(_: String) -> String {

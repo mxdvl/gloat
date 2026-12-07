@@ -6,74 +6,76 @@ import gleam/set
 import gleam/string
 
 pub fn part_one(input: String) -> String {
-  let answer = {
-    let points =
-      input
-      |> parse
+  solve_one(input) |> int.to_string
+}
 
-    let pairs =
-      points
-      |> set.to_list
-      |> list.combination_pairs
-      |> list.map(order)
-      |> list.filter_map(fn(pair) {
-        let #(a, b) = pair
-        case a.x < b.x && a.y == b.y {
-          True -> Ok(pair)
-          _ -> Error(Nil)
-        }
-      })
+fn solve_one(input: String) -> Int {
+  let points =
+    input
+    |> parse
 
-    use count, #(a, b) <- list.fold(pairs, 0)
-    let delta_x = b.x - a.x
+  let pairs =
+    points
+    |> set.to_list
+    |> list.combination_pairs
+    |> list.map(order)
+    |> list.filter_map(fn(pair) {
+      let #(a, b) = pair
+      case a.x < b.x && a.y == b.y {
+        True -> Ok(pair)
+        _ -> Error(Nil)
+      }
+    })
 
-    // turning clockwise
-    let c = Point(..b, y: b.y + delta_x)
-    let d = Point(..a, y: a.y + delta_x)
+  use count, #(a, b) <- list.fold(pairs, 0)
+  let delta_x = b.x - a.x
 
-    let contains = fn(point) { points |> set.contains(point) }
-    case contains(c) && contains(d) {
-      True -> count + 1
-      False -> count
-    }
+  // turning clockwise
+  let c = Point(..b, y: b.y + delta_x)
+  let d = Point(..a, y: a.y + delta_x)
+
+  let contains = fn(point) { points |> set.contains(point) }
+  case contains(c) && contains(d) {
+    True -> count + 1
+    False -> count
   }
-  int.to_string(answer)
 }
 
 pub fn part_two(input: String) -> String {
-  let answer = {
-    let points =
-      input
-      |> parse
+  solve_two(input) |> int.to_string
+}
 
-    let pairs =
-      points
-      |> set.to_list
-      |> list.combination_pairs
-      |> list.map(order)
-      |> list.filter_map(fn(pair) {
-        let #(a, b) = pair
-        case a.x < b.x && a.y <= b.y {
-          True -> Ok(pair)
-          _ -> Error(Nil)
-        }
-      })
+fn solve_two(input: String) -> Int {
+  let points =
+    input
+    |> parse
 
-    use count, #(a, b) <- list.fold(pairs, 0)
-    let delta_x = b.x - a.x
-    let delta_y = b.y - a.y
+  let pairs =
+    points
+    |> set.to_list
+    |> list.combination_pairs
+    |> list.map(order)
+    |> list.filter_map(fn(pair) {
+      let #(a, b) = pair
+      case a.x < b.x && a.y <= b.y {
+        True -> Ok(pair)
+        _ -> Error(Nil)
+      }
+    })
 
-    // turning clockwise
-    let c = Point(x: b.x - delta_y, y: b.y + delta_x)
-    let d = Point(x: c.x - delta_x, y: c.y - delta_y)
+  use count, #(a, b) <- list.fold(pairs, 0)
+  let delta_x = b.x - a.x
+  let delta_y = b.y - a.y
 
-    let contains = fn(point) { points |> set.contains(point) }
-    case contains(c) && contains(d) {
-      True -> count + 1
-      False -> count
-    }
+  // turning clockwise
+  let c = Point(x: b.x - delta_y, y: b.y + delta_x)
+  let d = Point(x: c.x - delta_x, y: c.y - delta_y)
+
+  let contains = fn(point) { points |> set.contains(point) }
+  case contains(c) && contains(d) {
+    True -> count + 1
+    False -> count
   }
-  int.to_string(answer)
 }
 
 fn order(pair: #(Point, Point)) {

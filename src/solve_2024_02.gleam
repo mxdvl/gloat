@@ -12,17 +12,18 @@ pub fn part_one(input: String) -> String {
 }
 
 pub fn part_two(input: String) -> String {
-  let answer = {
-    use report <- list.count(parse(input))
-    yielder.unfold(list.length(report), fn(index) {
-      case index {
-        -1 -> yielder.Done
-        _ -> yielder.Next(drop_from_list(report, index), index - 1)
-      }
-    })
-    |> yielder.any(safe_report)
-  }
-  int.to_string(answer)
+  solve_two(input) |> int.to_string
+}
+
+fn solve_two(input: String) -> Int {
+  use report <- list.count(parse(input))
+  yielder.unfold(list.length(report), fn(index) {
+    case index {
+      -1 -> yielder.Done
+      _ -> yielder.Next(drop_from_list(report, index), index - 1)
+    }
+  })
+  |> yielder.any(safe_report)
 }
 
 fn parse(input: String) -> List(List(Int)) {

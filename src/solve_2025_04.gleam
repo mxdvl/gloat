@@ -19,15 +19,16 @@ const adjacencies = [
 ]
 
 pub fn part_one(input: String) -> String {
-  let answer = {
-    let set = parse(input)
-    use accumulator, point <- set.fold(set, 0)
-    case movable(set, point) {
-      True -> accumulator + 1
-      False -> accumulator
-    }
+  solve_one(input) |> int.to_string
+}
+
+fn solve_one(input: String) -> Int {
+  let set = parse(input)
+  use accumulator, point <- set.fold(set, 0)
+  case movable(set, point) {
+    True -> accumulator + 1
+    False -> accumulator
   }
-  int.to_string(answer)
 }
 
 pub fn part_two(input: String) -> String {
