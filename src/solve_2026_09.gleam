@@ -1,20 +1,28 @@
 import gleam/dict.{type Dict}
 import gleam/int
+import gleam/io
 import gleam/list
 import gleam/result
 import gleam/string
 
 pub fn part_one(input: String) -> String {
-  input
-  |> parse
-  |> echo
-  |> fill
-  |> echo
+  let board =
+    input
+    |> parse
+    |> deduce
+    |> show
 
   "-1"
 }
 
-fn fill(board: Dict(Point, Trace)) {
+pub fn part_two(input: String) -> String {
+  input
+  |> parse
+
+  "-1"
+}
+
+fn deduce(board: Dict(Point, Trace)) {
   let knowns =
     board
     |> dict.fold(dict.new(), fn(knowns, point, trace) {
@@ -24,13 +32,35 @@ fn fill(board: Dict(Point, Trace)) {
       let south = board |> dict.get(Point(x, y + 1)) |> result.unwrap(Unknown)
       let west = board |> dict.get(Point(x - 1, y)) |> result.unwrap(Unknown)
 
+      let north =
+        north == Unknown
+        || north == SouthEast
+        || north == SouthWest
+        || north == NorthSouth
+      let east =
+        east == Unknown
+        || east == NorthWest
+        || east == SouthWest
+        || east == EastWest
+      let south =
+        south == Unknown
+        || south == NorthWest
+        || south == NorthEast
+        || south == NorthSouth
+      let west =
+        west == Unknown
+        || west == SouthEast
+        || west == NorthEast
+        || west == EastWest
+
       let known = case trace, north, east, south, west {
-        Unknown, Obstruction, Obstruction, _, _ -> SouthWest
-        Unknown, _, Obstruction, Obstruction, _ -> NorthWest
-        Unknown, _, _, Obstruction, Obstruction -> NorthEast
-        Unknown, Obstruction, _, _, Obstruction -> SouthEast
-        Unknown, SouthWest, _, NorthEast, _ -> NorthSouth
-        // todo more
+        Unknown, True, True, False, False -> NorthEast
+        Unknown, True, False, True, False -> NorthSouth
+        Unknown, True, False, False, True -> NorthWest
+        Unknown, False, True, False, True -> EastWest
+        Unknown, False, False, True, True -> SouthWest
+        Unknown, False, True, True, False -> SouthEast
+
         _, _, _, _, _ -> Unknown
       }
       case known {
@@ -41,22 +71,15 @@ fn fill(board: Dict(Point, Trace)) {
 
   case knowns |> dict.size {
     0 -> board
-    _ -> fill(board |> dict.merge(knowns))
+    _ -> deduce(board |> dict.merge(knowns))
   }
 }
 
-pub fn part_two(input: String) -> String {
-  input
-  |> parse
-
-  "-1"
-}
-
-type Point {
+pub type Point {
   Point(x: Int, y: Int)
 }
 
-type Trace {
+pub type Trace {
   Unknown
   Obstruction
   NorthSouth
@@ -102,11 +125,11 @@ fn parse(input: String) -> Dict(Point, Trace) {
     })
 
   let north =
-    list.range(0, width)
+    list.range(-1, width + 1)
     |> list.map(fn(x) { #(Point(x, -1), Obstruction) })
     |> dict.from_list
   let south =
-    list.range(0, width)
+    list.range(-1, width + 1)
     |> list.map(fn(x) { #(Point(x, height + 1), Obstruction) })
     |> dict.from_list
   let east =
@@ -115,7 +138,7 @@ fn parse(input: String) -> Dict(Point, Trace) {
     |> dict.from_list
   let west =
     list.range(0, height)
-    |> list.map(fn(y) { #(Point(0, y), Obstruction) })
+    |> list.map(fn(y) { #(Point(-1, y), Obstruction) })
     |> dict.from_list
 
   board
@@ -123,4 +146,62 @@ fn parse(input: String) -> Dict(Point, Trace) {
   |> dict.merge(south)
   |> dict.merge(east)
   |> dict.merge(west)
+}
+
+/// Print the board and hand it back, so it can sit in the middle of a pipeline.
+pub fn show(board: Dict(Point, Trace)) -> Dict(Point, Trace) {
+  io.println("\n" <> draw(board))
+  board
+}
+
+/// Draw the board as text, one line per `y` and one character per `x`, from
+/// the top left of its bounding box. Points that are not on the board are blank.
+pub fn draw(board: Dict(Point, Trace)) -> String {
+  let points = board |> dict.keys
+  let #(min_x, max_x) = points |> list.map(fn(point) { point.x }) |> bounds
+  let #(min_y, max_y) = points |> list.map(fn(point) { point.y }) |> bounds
+
+  list.range(min_y, max_y)
+  |> list.map(fn(y) {
+    list.range(min_x, max_x)
+    |> list.map(fn(x) {
+      case board |> dict.get(Point(x, y)) {
+        Ok(Obstruction) -> {
+          // obstructions on the edge are the border, so draw it as a frame
+          case x == min_x, x == max_x, y == min_y, y == max_y {
+            True, _, True, _ -> "╔"
+            _, True, True, _ -> "╗"
+            True, _, _, True -> "╚"
+            _, True, _, True -> "╝"
+            _, _, True, _ | _, _, _, True -> "═"
+            True, _, _, _ | _, True, _, _ -> "║"
+            _, _, _, _ -> "█"
+          }
+        }
+        Ok(trace) -> glyph(trace)
+        Error(_) -> " "
+      }
+    })
+    |> string.concat
+  })
+  |> string.join("\n")
+}
+
+fn glyph(trace: Trace) -> String {
+  case trace {
+    Unknown -> " "
+    Obstruction -> "█"
+    NorthSouth -> "│"
+    EastWest -> "─"
+    NorthEast -> "└"
+    SouthEast -> "┌"
+    SouthWest -> "┐"
+    NorthWest -> "┘"
+  }
+}
+
+fn bounds(values: List(Int)) -> #(Int, Int) {
+  let min = values |> list.reduce(int.min) |> result.unwrap(0)
+  let max = values |> list.reduce(int.max) |> result.unwrap(0)
+  #(min, max)
 }
