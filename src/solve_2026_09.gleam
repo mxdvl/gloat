@@ -6,13 +6,12 @@ import gleam/result
 import gleam/string
 
 pub fn part_one(input: String) -> String {
-  let board =
-    input
-    |> parse
-    |> deduce
-    |> show
-
-  "-1"
+  input
+  |> parse
+  |> deduce
+  |> show
+  |> count
+  |> int.to_string
 }
 
 pub fn part_two(input: String) -> String {
@@ -20,6 +19,25 @@ pub fn part_two(input: String) -> String {
   |> parse
 
   "-1"
+}
+
+fn count(board: Dict(Point, Trace)) -> Int {
+  use count, point, trace <- dict.fold(board, 0)
+
+  let base = case trace {
+    NorthSouth -> 2
+    EastWest -> 3
+    SouthEast -> 5
+    SouthWest -> 7
+    NorthEast -> 11
+    NorthWest -> 13
+    Unknown -> 0
+    Obstruction -> 0
+  }
+
+  let factor = 1 + point.y + point.x * 1000
+
+  count + base * factor
 }
 
 fn deduce(board: Dict(Point, Trace)) {
@@ -32,34 +50,53 @@ fn deduce(board: Dict(Point, Trace)) {
       let south = board |> dict.get(Point(x, y + 1)) |> result.unwrap(Unknown)
       let west = board |> dict.get(Point(x - 1, y)) |> result.unwrap(Unknown)
 
-      let north =
-        north == Unknown
-        || north == SouthEast
-        || north == SouthWest
-        || north == NorthSouth
-      let east =
-        east == Unknown
-        || east == NorthWest
-        || east == SouthWest
-        || east == EastWest
-      let south =
-        south == Unknown
-        || south == NorthWest
-        || south == NorthEast
-        || south == NorthSouth
-      let west =
-        west == Unknown
-        || west == SouthEast
-        || west == NorthEast
-        || west == EastWest
+      let north = case north {
+        SouthEast -> Yes
+        SouthWest -> Yes
+        NorthSouth -> Yes
+        Unknown -> Maybe
+        _ -> No
+      }
+      let east = case east {
+        NorthWest -> Yes
+        SouthWest -> Yes
+        EastWest -> Yes
+        Unknown -> Maybe
+        _ -> No
+      }
+      let south = case south {
+        NorthWest -> Yes
+        NorthEast -> Yes
+        NorthSouth -> Yes
+        Unknown -> Maybe
+        _ -> No
+      }
+      let west = case west {
+        SouthEast -> Yes
+        NorthEast -> Yes
+        EastWest -> Yes
+        Unknown -> Maybe
+        _ -> No
+      }
 
       let known = case trace, north, east, south, west {
-        Unknown, True, True, False, False -> NorthEast
-        Unknown, True, False, True, False -> NorthSouth
-        Unknown, True, False, False, True -> NorthWest
-        Unknown, False, True, False, True -> EastWest
-        Unknown, False, False, True, True -> SouthWest
-        Unknown, False, True, True, False -> SouthEast
+        Unknown, Yes, Yes, _, _ -> NorthEast
+        Unknown, _, _, No, No -> NorthEast
+
+        Unknown, Yes, _, Yes, _ -> NorthSouth
+        Unknown, _, No, _, No -> NorthSouth
+
+        Unknown, Yes, _, _, Yes -> NorthWest
+        Unknown, _, No, No, _ -> NorthWest
+
+        Unknown, _, Yes, _, Yes -> EastWest
+        Unknown, No, _, No, _ -> EastWest
+
+        Unknown, _, _, Yes, Yes -> SouthWest
+        Unknown, No, No, _, _ -> SouthWest
+
+        Unknown, _, Yes, Yes, _ -> SouthEast
+        Unknown, No, _, _, No -> SouthEast
 
         _, _, _, _, _ -> Unknown
       }
@@ -88,6 +125,12 @@ pub type Trace {
   SouthWest
   NorthWest
   EastWest
+}
+
+type Connection {
+  Yes
+  No
+  Maybe
 }
 
 fn parse(input: String) -> Dict(Point, Trace) {
