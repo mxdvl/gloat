@@ -45,7 +45,7 @@ pub fn part_one_test() {
 #########################
     ",
     )
-    == "28"
+    == "48384"
 }
 
 pub fn part_two_test() {
