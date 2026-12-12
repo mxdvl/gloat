@@ -6,8 +6,13 @@ import gleam/set
 import gleam/string
 
 pub fn part_one(input: String) -> String {
-  input
-  |> parse
+  let rooms =
+    input
+    |> parse
+
+  let assert Ok(t) = rooms |> dict.get("T")
+
+  echo lookup(rooms, t, Point(123, 456), 8)
 
   "-1"
 }
@@ -31,7 +36,11 @@ type Connection {
 }
 
 type Room {
-  Room(recursive: dict.Dict(Point, String), mundane: dict.Dict(Connection, Int))
+  Room(
+    size: Int,
+    recursive: dict.Dict(Point, String),
+    mundane: dict.Dict(Connection, Int),
+  )
 }
 
 fn parse(input: String) -> dict.Dict(String, Room) {
@@ -42,10 +51,11 @@ fn parse(input: String) -> dict.Dict(String, Room) {
     case string.split(room, "\n\n") {
       [name, recursive, mundane] -> {
         let name = name |> string.slice(-3, 1)
+        let size = recursive |> string.split("\n") |> list.length
         let recursive = recursive |> lay
         let mundane = mundane |> explore
         use mundane <- result.map(mundane)
-        #(name, Room(recursive:, mundane:))
+        #(name, Room(size:, recursive:, mundane:))
       }
       _ -> Error(Nil)
     }
@@ -124,29 +134,32 @@ fn lay(recursive: String) {
   |> dict.from_list
 }
 
-fn recurse(
+/// Find the room at a given position so
+/// we can traverse the graph by expanding
+/// a certain number of times
+fn lookup(
   rooms: dict.Dict(String, Room),
   room: Room,
-  // top left / nw corner of the room so far
-  from: Point,
-  to: Point,
-  step: Int,
+  point: Point,
+  expansions: Int,
 ) {
-  case step {
-    8 -> {
-      room.recursive
-      |> dict.fold(dict.new(), fn(room, key, value) {
-        let x = from.x + key.x
-        let y = from.y + key.y
-        room |> dict.insert(Point(x:, y:), value)
-      })
-      |> dict.get(to)
-    }
-    step -> {
-      // TODO: we must change the room we’re in
-      // and truncate the precision of the point
-      // to the nearest value for the given step
-      recurse(rooms, from, room, to, step + 1)
+  case expansions {
+    0 -> room.recursive |> dict.get(point)
+    expansions -> {
+      let expansions = expansions - 1
+
+      let x = point.x / room.size
+      let y = point.y / room.size
+      let parent = Point(x:, y:)
+
+      use name <- result.try(lookup(rooms, room, parent, expansions))
+      use next <- result.try(dict.get(rooms, name))
+
+      let x = point.x % room.size
+      let y = point.y % room.size
+      let point = Point(x:, y:)
+
+      next.recursive |> dict.get(point)
     }
   }
 }
